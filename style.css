@@ -1,0 +1,84 @@
+/* ---------- General ---------- */
+html { scroll-behavior: smooth; }          /* smooth jump for Back to Top + nav links */
+main section { margin-top: 3rem; margin-bottom: 3rem; }
+
+/* ---------- Carousel ---------- */
+.carousel-item img {
+  height: 550px;
+  object-fit: cover;                        /* crop instead of stretching */
+}
+.carousel-caption { bottom: 1rem; }
+
+/* ---------- Flex section ---------- */
+.flex-section {
+  display: flex;
+  flex-wrap: wrap;                          /* items drop to the next line when space runs out */
+  justify-content: center;
+  gap: 1.5rem;
+}
+.flex-item {
+  flex: 1 1 280px;                          /* grow, shrink, start at 280px */
+  max-width: 320px;
+  text-align: center;
+}
+.flex-item img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+.flex-item p { margin: 0.25rem 0 0; }
+
+/* ---------- CSS Grid gallery (3 rows) ---------- */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  grid-template-rows: 1fr 1fr 2fr;          /* third row is twice as tall */
+  gap: 0.6rem;
+  aspect-ratio: 9 / 8;                      /* keeps proportions when resizing */
+}
+.photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-width: 0;
+  min-height: 0;
+}
+.g1 { grid-column: 1;     grid-row: 1 / 3; }  /* big tile spanning 2 rows */
+.g2 { grid-column: 2;     grid-row: 1; }
+.g3 { grid-column: 3;     grid-row: 1; }
+.g4 { grid-column: 4;     grid-row: 1; }
+.g5 { grid-column: 2;     grid-row: 2; }
+.g6 { grid-column: 3;     grid-row: 2; }
+.g7 { grid-column: 4;     grid-row: 2; }
+.g8 { grid-column: 1;     grid-row: 3; }
+.g9 { grid-column: 2 / 5; grid-row: 3; }      /* wide tile spanning 3 columns */
+
+/* ---------- Cards ---------- */
+.card { transition: transform 0.2s ease; }
+.cta-btn {
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cta-btn:hover {
+  background-color: #0a3d91;
+  border-color: #0a3d91;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Search highlight (used by script.js) ---------- */
+.search-hit { outline: 3px solid #198754; outline-offset: 6px; }
+
+/* ---------- Media queries ---------- */
+@media (max-width: 768px) {
+  .carousel-item img { height: 260px; }
+  .carousel-caption { bottom: 0; padding-bottom: 0.5rem; }
+  .carousel-caption p { margin-bottom: 0.4rem; font-size: 0.9rem; }
+  .flex-item { flex-basis: 100%; }          /* stack the 3 items on phones */
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cta-btn, .card { transition: none; }
+}
